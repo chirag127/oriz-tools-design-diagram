@@ -2,7 +2,7 @@
 
 > Diagram-as-code studio — a live Mermaid editor in your browser with SVG/PNG export. 100% client-side.
 
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-yellow.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-diagram?style=social)](https://github.com/chirag127/oriz-diagram/stargazers)
 [![last commit](https://img.shields.io/github/last-commit/chirag127/oriz-diagram)](https://github.com/chirag127/oriz-diagram/commits/main)
 [![Astro](https://img.shields.io/badge/built%20with-Astro-ff5d01?logo=astro&logoColor=white)](https://astro.build)
@@ -17,7 +17,7 @@ Diagram-as-code studio — a live **Mermaid** editor in your browser.
 
 Type a diagram in text, watch it render instantly, export **SVG** or **PNG**. Templates for flowchart, sequence, ER, Gantt, and class. Optional AI turns plain English into Mermaid and fixes broken syntax.
 
-> **100% client-side. No upload. No signup. Free.** Rendering, validation, and export all run in your browser. Your diagram source never leaves your machine.
+> **Local rendering and export. No signup. Free.** Rendering, validation, and export run in your browser without uploading your diagram. Optional AI sends the description, or the current diagram source and parser error, to external providers only after confirmation. Do not send confidential information to AI.
 
 **⭐ If this is useful, please [star the repo](https://github.com/chirag127/oriz-diagram/stargazers) — it helps others find it.**
 
@@ -85,4 +85,4 @@ Stable.
 
 ## License
 
-AGPL-3.0-or-later © 2026 Chirag Singhal
+MIT © 2026 Chirag Singhal

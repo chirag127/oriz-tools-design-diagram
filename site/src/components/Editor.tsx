@@ -129,6 +129,7 @@ export default function Editor() {
 
   const submitGenerate = async () => {
     if (!aiPrompt.trim()) return
+    if (!window.confirm('Send this description to external AI providers? Do not include confidential information. Rendering and export work locally without AI.')) return
     setAiTask('generate')
     setAiError('')
     const controller = new AbortController()
@@ -148,6 +149,7 @@ export default function Editor() {
   }
 
   const startFix = async () => {
+    if (!window.confirm('Send the current diagram source and parser error to external AI providers to fix its syntax? Do not send confidential information. You can fix the diagram locally instead.')) return
     setAiTask('fix')
     setAiError('')
     const controller = new AbortController()
@@ -226,7 +228,7 @@ export default function Editor() {
               <Button type="button" variant="outline" onClick={() => setAiOpen(false)}>Close</Button>
             </div>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">AI is optional polish. If providers are down, keep editing by hand — nothing breaks.</p>
+          <p className="mt-2 text-xs text-muted-foreground">AI is optional and sends your description to external AI providers after confirmation. Do not include confidential information. Rendering and export stay local without AI.</p>
         </Card>
       )}
       {aiError && (

@@ -17,7 +17,8 @@ async function getMermaid(): Promise<MermaidApi> {
         securityLevel: 'strict',
         theme: preferDark() ? 'dark' : 'default',
         fontFamily: 'ui-sans-serif, system-ui, sans-serif',
-        flowchart: { htmlLabels: true, curve: 'basis' },
+        // The preview scrolls at intrinsic size; fitting a wide label makes 100% unreadable.
+        flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: false },
       })
       return api
     })

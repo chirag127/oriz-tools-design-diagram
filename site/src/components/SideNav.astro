@@ -1,24 +1,22 @@
 ---
 import { TEMPLATES } from '../lib/templates'
-import { Button, Card } from '@chirag127/oriz-shell'
+import { Button } from '@chirag127/oriz-shell'
 const toc = [
   { id: 'editor', label: 'Editor' },
   { id: 'why', label: 'Why oriz-diagram' },
 ]
 ---
-<aside aria-label="Page navigation" class="hidden w-64 shrink-0 self-start lg:block">
-  <Card className="p-4">
+<aside aria-label="Page navigation" class="hidden w-56 shrink-0 self-start lg:block">
   <nav aria-label="On this page" class="mb-5">
     <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
     <ul class="grid gap-1">
-      {toc.map((t) => (<li><Button asChild variant="ghost" size="sm" className="w-full justify-start"><a href={`#${t.id}`}>{t.label}</a></Button></li>))}
+      {toc.map((t) => (<li><Button asChild variant="ghost" size="sm" className="h-auto min-h-9 w-full justify-start rounded-none whitespace-normal text-left"><a href={`#${t.id}`}>{t.label}</a></Button></li>))}
     </ul>
   </nav>
   <nav aria-label="Diagram types">
     <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">Diagram types</p>
     <ul class="grid gap-1">
-      {TEMPLATES.map((t) => (<li><Button asChild variant="ghost" size="sm" className="w-full justify-start"><a href="#editor">{t.label}</a></Button></li>))}
+      {TEMPLATES.map((t) => (<li><Button asChild variant="ghost" size="sm" className="h-auto min-h-9 w-full justify-start rounded-none whitespace-normal text-left"><a href="#editor">{t.label}</a></Button></li>))}
     </ul>
   </nav>
-  </Card>
 </aside>

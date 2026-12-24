@@ -12,7 +12,7 @@ interface Props {
 const SITE_URL = 'https://diagram.oriz.in'
 const {
   title = 'oriz-diagram: free online Mermaid diagram editor, no signup',
-  description = 'Free online Mermaid diagram maker. Write flowcharts, sequence, ER, Gantt and class diagrams as code and export clean SVG or PNG. 100% in your browser, no upload, no signup.',
+  description = 'Free online Mermaid diagram maker. Render and export SVG or PNG locally in your browser, no signup. Optional AI sends submitted content to external providers after confirmation.',
 } = Astro.props
 const ogImage = new URL('/og.png', SITE_URL).href
 const jsonLd = [
@@ -51,6 +51,6 @@ const more = [
     </script>
   </Fragment>
   <Header slot="header" name="Oriz Diagram" homeHref="/" section="Diagram" nav={nav} />
-  <Footer slot="footer" name="Oriz Diagram" blurb="Diagram-as-code studio. Everything runs in your browser." sectionTitle="Diagram" links={nav} more={more} credit="Free, no signup." />
+  <Footer slot="footer" name="Oriz Diagram" blurb="Local diagram rendering and export. Optional AI uses external providers after confirmation." sectionTitle="Diagram" links={nav} more={more} credit="Free, no signup." />
   <slot />
 </BaseShell>

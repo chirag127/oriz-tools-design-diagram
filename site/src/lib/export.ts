@@ -1,11 +1,16 @@
 /** Browser-only export helpers: SVG string -> download, SVG -> PNG blob. */
 
-/** Ensure an SVG string carries width/height so canvas rasterization works. */
+/** Remove only the root sizing constraint, preserving other rendering styles. */
 export function normalizeSvg(svg: string): string {
-  let out = svg
-  // mermaid often sets style max-width; strip so exported size is intrinsic
-  out = out.replace(/style="[^"]*max-width:[^"]*"/i, '')
-  return out
+  return svg.replace(/<svg\b[^>]*>/i, (root) =>
+    root.replace(/\sstyle\s*=\s*(["'])(.*?)\1/i, (attribute, quote, style) => {
+      const declarations = style.split(';').filter((declaration: string) =>
+        !/^\s*max-width\s*:/i.test(declaration))
+      if (declarations.length === style.split(';').length) return attribute
+      const remaining = declarations.map((declaration: string) => declaration.trim()).filter(Boolean).join('; ')
+      return remaining ? ` style=${quote}${remaining}${quote}` : ''
+    }),
+  )
 }
 
 export function svgToBlob(svg: string): Blob {
@@ -14,17 +19,18 @@ export function svgToBlob(svg: string): Blob {
 
 /** Parse width/height from an SVG string; fall back to viewBox, then defaults. */
 export function svgDimensions(svg: string): { w: number; h: number } {
-  const wM = svg.match(/\bwidth="([\d.]+)(px)?"/i)
-  const hM = svg.match(/\bheight="([\d.]+)(px)?"/i)
-  let w = wM ? parseFloat(wM[1]) : NaN
-  let h = hM ? parseFloat(hM[1]) : NaN
-  if (!Number.isFinite(w) || !Number.isFinite(h)) {
-    const vb = svg.match(/viewBox="([\d.\s-]+)"/i)
+  const root = svg.match(/<svg\b[^>]*>/i)?.[0] ?? ''
+  const wM = root.match(/\swidth\s*=\s*(["'])([\d.]+)(?:px)?\1/i)
+  const hM = root.match(/\sheight\s*=\s*(["'])([\d.]+)(?:px)?\1/i)
+  let w = wM ? Number(wM[2]) : NaN
+  let h = hM ? Number(hM[2]) : NaN
+  if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(h) || h <= 0) {
+    const vb = root.match(/\sviewBox\s*=\s*(["'])(.*?)\1/i)
     if (vb) {
-      const parts = vb[1].split(/\s+/).map(Number)
-      if (parts.length === 4) {
-        w = parts[2]
-        h = parts[3]
+      const parts = vb[2].trim().split(/[\s,]+/).map(Number)
+      if (parts.length === 4 && parts.every(Number.isFinite)) {
+        if (!Number.isFinite(w) || w <= 0) w = parts[2]
+        if (!Number.isFinite(h) || h <= 0) h = parts[3]
       }
     }
   }

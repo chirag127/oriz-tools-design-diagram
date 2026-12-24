@@ -1,6 +1,6 @@
 # oriz-diagram — full site content
 
-> Free online Mermaid diagram editor. Diagram-as-code in your browser: write flowcharts, sequence, ER, Gantt, and class diagrams as text, render them live, and export clean SVG or PNG. 100% client-side, no upload, no signup, free.
+> Free online Mermaid diagram editor. Diagram-as-code in your browser: write flowcharts, sequence, ER, Gantt, and class diagrams as text, render them live, and export SVG or PNG locally. No signup, free. Optional AI sends submitted content to external providers after confirmation.
 
 Live app: https://diagram.oriz.in
 Source: https://github.com/chirag127/oriz-diagram
@@ -8,7 +8,7 @@ License: MIT
 
 ## Hero
 
-Free online Mermaid diagram editor. Write flowcharts, sequence, ER, Gantt and class diagrams as text — render live, export clean SVG or PNG. 100% in your browser. No upload. No signup.
+Free online Mermaid diagram editor. Write flowcharts, sequence, ER, Gantt and class diagrams as text — render live and export SVG or PNG locally in your browser. No signup. Optional AI uses external providers after confirmation.
 
 Primary action: open the editor. Supported diagram types: flowchart, sequence, ER, Gantt, class, plus optional AI.
 
@@ -16,7 +16,7 @@ Primary action: open the editor. Supported diagram types: flowchart, sequence, E
 
 oriz-diagram is a diagram-as-code studio — a live Mermaid editor. You type a diagram in text and watch it render instantly in a split code/preview layout. Export the result as SVG (vector) or PNG (2x raster). It ships one-click templates for the common diagram types, and an optional AI helper that converts plain English into Mermaid or fixes broken syntax.
 
-Everything runs in the browser. Rendering, validation, and export are all client-side; your diagram source never leaves your machine. It works offline once loaded.
+Rendering, validation, and export run locally in your browser. Optional AI sends the submitted description, or current diagram source and parser error, to external providers after confirmation; it requires a network connection. Do not include confidential information.
 
 ## Features
 
@@ -94,13 +94,13 @@ classDiagram
 
 ## Privacy
 
-No backend, no API keys, no analytics on your diagrams. Everything is computed locally. AI calls happen only when you click an AI button, and go to g4f providers via the shared client; your other diagrams never touch a network.
+Rendering, validation, and export do not upload your diagrams. AI calls happen only after you request an AI action and confirm sending its content to external providers via the shared client. Generation sends your description; syntax fixing sends the current diagram source and parser error. Do not include confidential information.
 
 ## FAQ
 
 Is it free? Yes, completely free, no signup.
-Do I need an account? No. There is no login and no upload.
-Where is my diagram stored? Only in your browser (localStorage). Nothing is uploaded.
+Do I need an account? No. There is no login. AI sends submitted content to external providers only after confirmation.
+Where is my diagram stored? The last diagram is saved in your browser (localStorage). Local rendering and export do not upload it; optional AI syntax fixing sends the current source and parser error after confirmation.
 Does the AI need a key? No. AI uses g4f multi-provider failover with no key; the editor works even when AI is unavailable.
 What can I export? SVG (vector) and PNG (2x raster).
 Which diagram types are supported? Everything Mermaid supports, with templates for flowchart, sequence, ER, Gantt, and class.
