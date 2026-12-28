@@ -16,6 +16,8 @@ async function getMermaid(): Promise<MermaidApi> {
         startOnLoad: false,
         securityLevel: 'strict',
         theme: preferDark() ? 'dark' : 'default',
+        // Embed the contrast correction in SVG so exports match the preview.
+        themeCSS: preferDark() ? '.edgeLabel p { color: #ffffff; }' : '',
         fontFamily: 'ui-sans-serif, system-ui, sans-serif',
         // The preview scrolls at intrinsic size; fitting a wide label makes 100% unreadable.
         flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: false },
