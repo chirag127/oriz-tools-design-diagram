@@ -9,12 +9,13 @@ interface Props {
   title?: string
   description?: string
 }
-const SITE_URL = 'https://diagram.oriz.in'
+const base = import.meta.env.BASE_URL
+const SITE_URL = new URL(base, Astro.site).href
 const {
   title = 'oriz-diagram: free online Mermaid diagram editor, no signup',
   description = 'Free online Mermaid diagram maker. Render and export SVG or PNG locally in your browser, no signup. Optional AI sends submitted content to external providers after confirmation.',
 } = Astro.props
-const ogImage = new URL('/og.png', SITE_URL).href
+const ogImage = new URL('og.png', SITE_URL).href
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -28,8 +29,8 @@ const jsonLd = [
   },
 ]
 const nav = [
-  { label: 'Editor', href: '/#editor' },
-  { label: 'Why', href: '/#why' },
+  { label: 'Editor', href: `${base}#editor` },
+  { label: 'Why', href: `${base}#why` },
 ]
 const more = [
   { label: 'Mermaid', href: 'https://mermaid.js.org/' },
@@ -38,19 +39,19 @@ const more = [
 ---
 <BaseShell title={title} description={description} siteName="Oriz Diagram" siteUrl={SITE_URL} jsonLd={jsonLd}>
   <Fragment slot="head">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
     <script>
       import { registerSW } from 'virtual:pwa-register'
       registerSW({ immediate: true })
     </script>
   </Fragment>
-  <Header slot="header" name="Oriz Diagram" homeHref="/" section="Diagram" nav={nav} />
+  <Header slot="header" name="Oriz Diagram" homeHref={base} section="Diagram" nav={nav} />
   <Footer slot="footer" name="Oriz Diagram" blurb="Local diagram rendering and export. Optional AI uses external providers after confirmation." sectionTitle="Diagram" links={nav} more={more} credit="Free, no signup." />
   <slot />
 </BaseShell>

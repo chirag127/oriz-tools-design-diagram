@@ -6,14 +6,14 @@
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-diagram?style=social)](https://github.com/chirag127/oriz-diagram/stargazers)
 [![last commit](https://img.shields.io/github/last-commit/chirag127/oriz-diagram)](https://github.com/chirag127/oriz-diagram/commits/main)
 [![Astro](https://img.shields.io/badge/built%20with-Astro-ff5d01?logo=astro&logoColor=white)](https://astro.build)
-[![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)](https://diagram.oriz.in)
+[![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)](https://oriz.in/apps/diagram/)
 
 Diagram-as-code studio — a live **Mermaid** editor in your browser.
 
-- **Live app:** https://diagram.oriz.in _(canonical — Cloudflare Pages)_
+- **Live app:** https://oriz.in/apps/diagram/ _(canonical — Cloudflare Pages)_
 - **About / info:** https://chirag127.github.io/oriz-diagram/ _(GitHub Pages landing)_
 - **Repo:** https://github.com/chirag127/oriz-diagram
-- **llms.txt:** https://diagram.oriz.in/llms.txt
+- **llms.txt:** https://oriz.in/apps/diagram/llms.txt
 
 Type a diagram in text, watch it render instantly, export **SVG** or **PNG**. Templates for flowchart, sequence, ER, Gantt, and class. Optional AI turns plain English into Mermaid and fixes broken syntax.
 
@@ -62,7 +62,7 @@ Windows: use **npm** (not pnpm — pnpm skips `@esbuild/win32-x64` and crashes t
 
 ## Two surfaces
 
-- **Cloudflare Pages** serves the live app at [diagram.oriz.in](https://diagram.oriz.in).
+- **Cloudflare Pages** serves the live app at [oriz.in/apps/diagram/](https://oriz.in/apps/diagram/).
 - **GitHub Pages** serves the [about/info page](https://chirag127.github.io/oriz-diagram/) (from `gh-info/`, published by `.github/workflows/gh-pages-info.yml`).
 
 ## Part of the oriz family

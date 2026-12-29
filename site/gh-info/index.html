@@ -9,9 +9,18 @@
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -42,7 +51,7 @@
     <p class="lede">Diagram-as-code — a Mermaid live editor in your browser that exports SVG or PNG.</p>
 
     <p class="note">This is the project info page. It is <strong>not</strong> the app. Open the live tool at
-      <a href="https://diagram.oriz.in">diagram.oriz.in</a>.</p>
+      <a href="https://oriz.in/apps/diagram/">oriz.in/apps/diagram/</a>.</p>
 
     <h2>What it is</h2>
     <p>Type a diagram in Mermaid text, watch it render instantly in a split code/preview layout, and export clean
@@ -68,12 +77,12 @@
     </ul>
 
     <div class="links">
-      <a class="primary" href="https://diagram.oriz.in">Open the live app</a>
+      <a class="primary" href="https://oriz.in/apps/diagram/">Open the live app</a>
       <a href="https://github.com/chirag127/oriz-diagram">Source on GitHub</a>
-      <a href="https://diagram.oriz.in/llms.txt">llms.txt</a>
+      <a href="https://oriz.in/apps/diagram/llms.txt">llms.txt</a>
     </div>
 
-    <footer>MIT &copy; 2026 Chirag Singhal &middot; <a href="https://diagram.oriz.in">diagram.oriz.in</a></footer>
+    <footer>MIT &copy; 2026 Chirag Singhal &middot; <a href="https://oriz.in/apps/diagram/">oriz.in/apps/diagram/</a></footer>
   </main>
 </body>
 </html>

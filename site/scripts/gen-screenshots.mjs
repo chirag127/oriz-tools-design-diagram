@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = path.join(root, 'public', 'screenshots')
 await mkdir(outDir, { recursive: true })
 
-const url = 'https://diagram.oriz.in'
+const url = 'https://oriz.in/apps/diagram/'
 const browser = await chromium.launch({
   args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'],
 })

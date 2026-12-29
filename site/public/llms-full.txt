@@ -2,7 +2,7 @@
 
 > Free online Mermaid diagram editor. Diagram-as-code in your browser: write flowcharts, sequence, ER, Gantt, and class diagrams as text, render them live, and export SVG or PNG locally. No signup, free. Optional AI sends submitted content to external providers after confirmation.
 
-Live app: https://diagram.oriz.in
+Live app: https://oriz.in/apps/diagram/
 Source: https://github.com/chirag127/oriz-diagram
 License: MIT
 
@@ -86,7 +86,7 @@ classDiagram
 
 ## How to use
 
-1. Open the editor at https://diagram.oriz.in.
+1. Open the editor at https://oriz.in/apps/diagram/.
 2. Pick a template (flowchart, sequence, ER, Gantt, class) or start typing Mermaid text.
 3. Watch the preview render live as you type.
 4. Optionally click the AI button to turn English into Mermaid, or fix a syntax error.
