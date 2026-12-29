@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, AlertDescription, AlertTitle, Badge, Button, Card, Label, Textarea } from '@chirag127/oriz-shell'
+import { Alert, AlertDescription, AlertTitle, Badge, Button, Card, Label, Textarea } from '@chirag127/oriz-ui'
 import { downloadBlob, onDropZone, readAsText } from '../lib/file'
 import { TEMPLATES, slugForFile, type Template } from '../lib/templates'
 import { svgToBlob, svgToPngBlob } from '../lib/export'

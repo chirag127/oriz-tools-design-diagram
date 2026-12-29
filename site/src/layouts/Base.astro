@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css'
 import '../styles/editor.css'
-import BaseShell from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import BaseShell from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
 
 interface Props {
   title?: string
@@ -51,7 +51,7 @@ const more = [
       registerSW({ immediate: true })
     </script>
   </Fragment>
-  <Header slot="header" name="Oriz Diagram" homeHref={base} section="Diagram" nav={nav} />
-  <Footer slot="footer" name="Oriz Diagram" blurb="Local diagram rendering and export. Optional AI uses external providers after confirmation." sectionTitle="Diagram" links={nav} more={more} credit="Free, no signup." />
+  <Header slot="header" name="Oriz Diagram" homeHref={base} nav={nav} />
+  <Footer slot="footer" name="Oriz Diagram" blurb="Local diagram rendering and export. Optional AI uses external providers after confirmation." sectionTitle="Diagram" links={nav} more={more} legalBase="https://oriz.in" home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="Free, no signup." />
   <slot />
 </BaseShell>
