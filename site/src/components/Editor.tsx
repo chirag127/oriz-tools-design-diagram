@@ -25,40 +25,62 @@ export default function Editor() {
   const previewRef = useRef<HTMLDivElement>(null)
   const dropRef = useRef<HTMLDivElement>(null)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const codeRef = useRef(code)
+  const renderVersionRef = useRef(0)
+  const svgVersionRef = useRef(-1)
+
+  const updateCode = useCallback((next: string) => {
+    if (next === codeRef.current) return
+    codeRef.current = next
+    renderVersionRef.current++
+    if (debounceRef.current) clearTimeout(debounceRef.current)
+    setSvg('')
+    setLibLoading(false)
+    setError('')
+    setStatus(next.trim() ? 'rendering' : 'idle')
+    setCode(next)
+  }, [])
 
   // restore last code
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
-        setCode(saved)
+        updateCode(saved)
         setActiveTpl('')
       }
     } catch {
       /* ignore */
     }
-  }, [])
+  }, [updateCode])
 
   const loadedRef = useRef(false)
 
   const render = useCallback(async (src: string) => {
+    const version = ++renderVersionRef.current
     if (!src.trim()) {
       setSvg('')
+      setLibLoading(false)
       setStatus('idle')
       setError('')
       return
     }
+    setSvg('')
     setStatus('rendering')
     if (!loadedRef.current) setLibLoading(true)
     try {
+      // Keep the heavy Mermaid renderer out of the initial editor bundle.
       const { renderMermaid } = await import('../lib/mermaid')
       loadedRef.current = true
-      setLibLoading(false)
       const res = await renderMermaid(src)
+      if (version !== renderVersionRef.current) return
+      svgVersionRef.current = version
+      setLibLoading(false)
       setSvg(res.svg)
       setStatus('ok')
       setError('')
     } catch (e) {
+      if (version !== renderVersionRef.current) return
       setLibLoading(false)
       setStatus('error')
       setError(e instanceof Error ? e.message : String(e))
@@ -81,6 +103,24 @@ export default function Editor() {
     }
   }, [code, render])
 
+  // Keep the preview and exported SVG in sync with the shared shell theme.
+  useEffect(() => {
+    const root = document.documentElement
+    let dark = root.classList.contains('dark')
+    const observer = new MutationObserver(() => {
+      const nextDark = root.classList.contains('dark')
+      if (nextDark === dark) return
+      dark = nextDark
+      renderVersionRef.current++
+      setSvg('')
+      render(codeRef.current)
+    })
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] })
+    return () => observer.disconnect()
+  }, [render])
+
+  useEffect(() => () => { renderVersionRef.current++ }, [])
+
   // drag-drop .mmd / .txt files onto preview
   useEffect(() => {
     const el = dropRef.current
@@ -89,28 +129,29 @@ export default function Editor() {
       const f = files[0]
       if (!f) return
       const text = await readAsText(f)
-      setCode(text)
+      updateCode(text)
       setActiveTpl('')
     })
-  }, [])
+  }, [updateCode])
 
   const pickTemplate = (t: Template) => {
-    setCode(t.code)
+    updateCode(t.code)
     setActiveTpl(t.id)
   }
 
   const exportSvg = () => {
-    if (!svg) return
+    if (!svg || status !== 'ok' || svgVersionRef.current !== renderVersionRef.current) return
     downloadBlob(svgToBlob(svg), `${slugForFile(code)}.svg`)
   }
 
   const exportPng = async () => {
-    if (!svg) return
+    if (!svg || status !== 'ok' || svgVersionRef.current !== renderVersionRef.current) return
+    const version = renderVersionRef.current
     try {
       const blob = await svgToPngBlob(svg, 2)
-      downloadBlob(blob, `${slugForFile(code)}.png`)
+      if (version === renderVersionRef.current) downloadBlob(blob, `${slugForFile(code)}.png`)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'PNG export failed')
+      if (version === renderVersionRef.current) setError(e instanceof Error ? e.message : 'PNG export failed')
     }
   }
 
@@ -137,7 +178,7 @@ export default function Editor() {
       const { describeToMermaid } = await import('../lib/ai')
       const out = await describeToMermaid(aiPrompt.trim(), controller.signal)
       if (out.trim()) {
-        setCode(out.trim())
+        updateCode(out.trim())
         setActiveTpl('')
         setAiOpen(false)
       }
@@ -156,7 +197,7 @@ export default function Editor() {
     try {
       const { fixMermaid } = await import('../lib/ai')
       const out = await fixMermaid(code, error || undefined, controller.signal)
-      if (out.trim()) setCode(out.trim())
+      if (out.trim()) updateCode(out.trim())
     } catch {
       setAiError('AI unavailable right now (all providers busy). Edit manually.')
     } finally {
@@ -198,8 +239,8 @@ export default function Editor() {
             {aiTask === 'fix' ? 'Fixing…' : 'AI: fix syntax'}
           </Button>
           <Button type="button" variant="outline" onClick={copyCode}>Copy code</Button>
-          <Button type="button" variant="outline" onClick={exportSvg} disabled={!svg}>Export SVG</Button>
-          <Button type="button" onClick={exportPng} disabled={!svg}>Export PNG</Button>
+          <Button type="button" variant="outline" onClick={exportSvg} disabled={!svg || status !== 'ok'}>Export SVG</Button>
+          <Button type="button" onClick={exportPng} disabled={!svg || status !== 'ok'}>Export PNG</Button>
         </div>
       </div>
 
@@ -248,7 +289,7 @@ export default function Editor() {
             spellCheck={false}
             value={code}
             onChange={(e) => {
-              setCode(e.target.value)
+              updateCode(e.target.value)
               setActiveTpl('')
             }}
             aria-label="Mermaid diagram source"
@@ -290,7 +331,7 @@ export default function Editor() {
                 <p>Live preview renders as you type. Pick a template above to begin.</p>
               </div>
             )}
-            {svg && status !== 'error' && (
+            {svg && status === 'ok' && (
               <div
                 ref={previewRef}
                 className="dg-preview"

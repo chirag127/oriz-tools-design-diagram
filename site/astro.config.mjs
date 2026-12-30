@@ -64,21 +64,11 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,json}', 'THIRD_PARTY_NOTICES.txt'],
         navigateFallback: '/apps/diagram/',
         navigateFallbackAllowlist: [/^\/apps\/diagram\//],
-        navigateFallbackDenylist: [/^\/apps\/diagram\/api(?:\/|$)/],
+        navigateFallbackDenylist: [/^\/apps\/diagram\/api(?:\/|$)/, /^\/apps\/diagram\/THIRD_PARTY_NOTICES\.txt(?:[?]|$)/],
         runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/[^/]*(?:g4f\.dev|pollinations\.ai)\//,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'dg-ai',
-              networkTimeoutSeconds: 20,
-              expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
           {
             urlPattern: /^https?:\/\/(?:oriz\.in|localhost(?::\d+)?)\/apps\/diagram\/(?!api(?:\/|$))/,
             handler: 'StaleWhileRevalidate',

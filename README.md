@@ -48,6 +48,8 @@ flowchart LR
 
 Client-only Astro static build · React 19 islands · Tailwind v4 · `mermaid` · shared `@chirag127/oz-*` packages (AI, file, tokens, chrome). PWA-installable.
 
+The updated app removes its former AI response cache when it loads or reconnects, while preserving offline app assets. An offline client cannot receive that update, and an older open tab may recreate the cache until its service worker updates.
+
 ## Develop
 
 ```bash

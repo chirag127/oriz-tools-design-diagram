@@ -33,6 +33,7 @@ const nav = [
   { label: 'Why', href: `${base}#why` },
 ]
 const more = [
+  { label: 'Third-party notices', href: `${base}THIRD_PARTY_NOTICES.txt` },
   { label: 'Mermaid', href: 'https://mermaid.js.org/' },
   { label: 'Source', href: 'https://github.com/chirag127/oriz-diagram' },
 ]
@@ -46,6 +47,7 @@ const more = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <script is:inline src={`${base}clear-provider-cache.js`}></script>
     <script>
       import { registerSW } from 'virtual:pwa-register'
       registerSW({ immediate: true })
